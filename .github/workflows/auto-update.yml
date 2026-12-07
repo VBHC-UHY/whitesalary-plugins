@@ -1,140 +1,90 @@
-name: 自动更新插件列表
+name: 插件校验与索引更新
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
     paths:
       - 'plugins/**'
+      - 'developers.json'
+      - 'scripts/**'
+      - '.github/workflows/auto-update.yml'
   pull_request:
     branches: [ main ]
     paths:
       - 'plugins/**'
+      - 'developers.json'
+      - 'scripts/**'
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
 
 jobs:
   validate:
-    name: 验证插件
+    name: 插件结构与静态安全筛查
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: 设置 Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      
-      - name: 验证插件结构
-        run: |
-          echo "🔍 开始验证插件..."
-          
-          for plugin_dir in plugins/*/; do
-            plugin_name=$(basename "$plugin_dir")
-            echo "📦 检查插件: $plugin_name"
-            
-            # 检查必需文件
-            if [ ! -f "${plugin_dir}plugin.py" ]; then
-              echo "❌ 错误: ${plugin_name} 缺少 plugin.py"
-              exit 1
-            fi
-            
-            if [ ! -f "${plugin_dir}config.json" ]; then
-              echo "❌ 错误: ${plugin_name} 缺少 config.json"
-              exit 1
-            fi
-            
-            # 验证 Python 语法
-            python -m py_compile "${plugin_dir}plugin.py" || {
-              echo "❌ 错误: ${plugin_name}/plugin.py 语法错误"
-              exit 1
-            }
-            
-            # 验证 JSON 格式
-            python -c "import json; json.load(open('${plugin_dir}config.json'))" || {
-              echo "❌ 错误: ${plugin_name}/config.json JSON格式错误"
-              exit 1
-            }
-            
-            echo "✅ ${plugin_name} 验证通过"
-          done
-          
-          echo "🎉 所有插件验证通过！"
+
+      - name: 运行插件规范与安全筛查
+        run: python scripts/validate_plugins.py
 
   update-list:
-    name: 更新插件列表
+    name: 重建 plugins.json 与 README
     needs: validate
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
     steps:
       - uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-      
+
       - name: 设置 Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      
-      - name: 生成插件列表
-        run: |
-          python scripts/generate_plugins_json.py
-      
+
+      - name: 生成插件索引与 README
+        run: python scripts/generate_plugins_json.py
+
       - name: 提交更新
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add plugins.json README.md
-          git diff --staged --quiet || git commit -m "🔄 自动更新插件列表和 README"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: auto-update plugins.json and README"
+            git push
+          fi
 
-  auto-merge:
-    name: 自动合并 PR
+  pr-report:
+    name: PR 审核提示（禁止无审查自动合并）
     needs: validate
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
-    
     steps:
-      - name: 自动合并
+      - name: 写回校验通过说明
         uses: actions/github-script@v7
         with:
           script: |
-            // 检查 PR 是否只修改了 plugins 目录
-            const { data: files } = await github.rest.pulls.listFiles({
+            const body = [
+              '自动结构与静态风险筛查已通过：',
+              '',
+              '- `plugin.py` 语法、新版 `Plugin` 子类及 AST 风险筛查全部通过',
+              '- `config.json` 与 `developers.json` 安全检查通过',
+              '',
+              '> 出于第三方代码安全考虑，本仓库已关闭自动合并。请维护者核对源码与权限声明后手动点击 **Merge**；合并后将自动重建 `plugins.json` 并同步到桌面端与浏览站。',
+            ].join('\n');
+            await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              pull_number: context.issue.number
+              issue_number: context.issue.number,
+              body,
             });
-            
-            const allInPlugins = files.every(f => f.filename.startsWith('plugins/'));
-            
-            if (allInPlugins) {
-              // 添加标签
-              await github.rest.issues.addLabels({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                labels: ['✅ 自动验证通过', '📦 新插件']
-              });
-              
-              // 添加评论
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body: '🎉 **自动验证通过！**\n\n插件结构和语法检查均已通过，PR 将被自动合并。\n\n感谢你的贡献！'
-              });
-              
-              // 启用自动合并
-              try {
-                await github.rest.pulls.merge({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  pull_number: context.issue.number,
-                  merge_method: 'squash'
-                });
-                console.log('PR 已自动合并');
-              } catch (e) {
-                console.log('无法自动合并，可能需要手动处理:', e.message);
-              }
-            }
-
-
