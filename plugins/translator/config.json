@@ -1,11 +1,38 @@
 {
+  "schema_version": 2,
   "id": "translator",
   "name": "translator",
-  "cn_name": "快速翻译",
-  "version": "1.0.0",
+  "cn_name": "离线快速词典",
+  "version": "2.0.0",
   "author": "WhiteSalary",
-  "description": "中英文快速互译",
+  "description": "内置常用词汇的中英离线快速互译小词典",
+  "full_description": "纯本地离线中英互译词典，无需联网即可快速查询常用单词及短语，适合做基础词典插件示例。",
   "category": "翻译语言",
-  "triggers": ["翻译", "translate"]
+  "roles": [
+    "interceptor",
+    "tool_provider"
+  ],
+  "platforms": [
+    "all"
+  ],
+  "permissions": [],
+  "requires_service": [],
+  "dependencies": {},
+  "assets": [],
+  "triggers": [
+    "词典 ",
+    "快译 "
+  ],
+  "commands": [
+    "词典 hello",
+    "词典 你好"
+  ],
+  "features": [
+    "离线零网络延迟",
+    "自动识别中译英 / 英译中",
+    "附工具调用能力"
+  ],
+  "usage": "发送「词典 hello」或「词典 太阳」，也可调用 plugin_translator 工具。",
+  "changelog": "v2.0.0 - 升级为新版 Plugin 子类并扩充常用离线词汇",
+  "featured": false
 }
-

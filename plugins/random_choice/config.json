@@ -1,11 +1,38 @@
 {
+  "schema_version": 2,
   "id": "random_choice",
   "name": "random_choice",
   "cn_name": "随机选择",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "WhiteSalary",
-  "description": "帮你做选择！支持多选项随机抽取",
+  "description": "选择困难症救星：从多个选项里随机帮你拍板做决定",
+  "full_description": "给出两个及以上选项（空格或逗号分隔），立刻随机帮你抽出一个决定，再也不用纠结中午吃什么。",
   "category": "实用工具",
-  "triggers": ["帮我选", "随机选择", "选一个"]
+  "roles": [
+    "interceptor",
+    "tool_provider"
+  ],
+  "platforms": [
+    "all"
+  ],
+  "permissions": [],
+  "requires_service": [],
+  "dependencies": {},
+  "assets": [],
+  "triggers": [
+    "帮我选 ",
+    "随机选 "
+  ],
+  "commands": [
+    "帮我选 火锅 烤肉 寿司",
+    "随机选 看电影 打游戏"
+  ],
+  "features": [
+    "支持空格/逗号/顿号分隔选项",
+    "趣味回应文案",
+    "支持工具调用"
+  ],
+  "usage": "发送「帮我选 火锅 烤肉 寿司」让白帮你拍板。",
+  "changelog": "v2.0.0 - 升级为新版 Plugin 子类并新增 plugin_random_choice 工具",
+  "featured": false
 }
-

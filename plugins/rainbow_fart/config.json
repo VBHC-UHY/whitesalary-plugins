@@ -1,11 +1,40 @@
 {
+  "schema_version": 2,
   "id": "rainbow_fart",
   "name": "rainbow_fart",
   "cn_name": "彩虹屁生成",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "WhiteSalary",
-  "description": "生成各种花式夸人彩虹屁",
+  "description": "花式夸人彩虹屁生成器，支持指定夸奖对象",
+  "full_description": "收录多条温暖有趣的夸人彩虹屁语句，可夸自己也可指定朋友名字，瞬间拉满情绪价值。",
   "category": "社交互动",
-  "triggers": ["夸我", "彩虹屁", "夸夸"]
+  "roles": [
+    "interceptor",
+    "tool_provider"
+  ],
+  "platforms": [
+    "all"
+  ],
+  "permissions": [],
+  "requires_service": [],
+  "dependencies": {},
+  "assets": [],
+  "triggers": [
+    "彩虹屁",
+    "夸夸我",
+    "夸一下"
+  ],
+  "commands": [
+    "彩虹屁",
+    "夸夸我",
+    "夸一下 小明"
+  ],
+  "features": [
+    "支持指定夸奖对象",
+    "15 条花式夸人语录",
+    "纯本地零权限要求"
+  ],
+  "usage": "发送「彩虹屁」「夸夸我」或「夸一下 小明」。",
+  "changelog": "v2.0.0 - 升级为新版 Plugin 子类并兼容本地安全筛查",
+  "featured": false
 }
-

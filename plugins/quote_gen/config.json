@@ -1,11 +1,40 @@
 {
+  "schema_version": 2,
   "id": "quote_gen",
   "name": "quote_gen",
-  "cn_name": "名言生成",
-  "version": "1.0.0",
+  "cn_name": "名言与毒鸡汤",
+  "version": "2.0.0",
   "author": "WhiteSalary",
-  "description": "随机生成励志名言、毒鸡汤或名人名言",
+  "description": "随机生成励志名言、反转毒鸡汤或经典名人语录",
+  "full_description": "收录励志名言、反套路毒鸡汤与经典名人名言三大类语录，可按分类指定或随机来一句。",
   "category": "娱乐游戏",
-  "triggers": ["名言", "鸡汤", "励志"]
+  "roles": [
+    "interceptor",
+    "tool_provider"
+  ],
+  "platforms": [
+    "all"
+  ],
+  "permissions": [],
+  "requires_service": [],
+  "dependencies": {},
+  "assets": [],
+  "triggers": [
+    "来句名言",
+    "毒鸡汤",
+    "励志名言"
+  ],
+  "commands": [
+    "来句名言",
+    "来碗毒鸡汤",
+    "励志名言"
+  ],
+  "features": [
+    "励志 / 毒鸡汤 / 名人名言三分类",
+    "支持对话触发和工具调用",
+    "纯本地即开即用"
+  ],
+  "usage": "发送「来句名言」或「毒鸡汤」即可随机抽取一句。",
+  "changelog": "v2.0.0 - 升级为新版 Plugin 子类并新增 plugin_quote_gen 工具",
+  "featured": false
 }
-

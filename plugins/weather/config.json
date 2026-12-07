@@ -1,25 +1,44 @@
 {
-    "id": "weather",
-    "name": "Weather",
-    "cn_name": "天气查询",
-    "version": "1.0.0",
-    "author": "WhiteSalary",
-    "description": "查询全国各地实时天气信息，支持未来天气预报",
-    "full_description": "天气查询插件让白能够查询全国各地的实时天气信息。支持查询当前天气、未来天气预报，提供温度、湿度、风力、空气质量等详细信息，让用户随时掌握天气动态。",
-    "category": "信息",
-    "keywords": ["天气", "气温", "weather", "温度", "预报"],
-    "triggers": ["天气", "气温", "温度怎么样"],
-    "features": [
-        "🌡️ 实时天气查询",
-        "📊 未来7天天气预报",
-        "💨 风力、湿度、空气质量",
-        "🌍 支持全国城市"
-    ],
-    "usage": "对白说「北京天气」「查一下上海今天天气」等即可触发",
-    "commands": ["天气", "XX天气", "查天气"],
-    "changelog": "v1.0.0 - 初始版本，支持基础天气查询",
-    "notes": "天气数据来自第三方API，可能存在少许延迟",
-    "featured": true
+  "schema_version": 2,
+  "id": "weather",
+  "name": "weather",
+  "cn_name": "实时天气查询",
+  "version": "2.0.0",
+  "author": "WhiteSalary",
+  "description": "通过免费 wttr.in 接口查询全国各地实时天气、体感温度、湿度与风速",
+  "full_description": "联网调用免费的 wttr.in 天气接口获取指定城市的实时天气、温度、体感温度、湿度与风速；已按规范声明 network 权限，支持消息触发和工具调用。",
+  "category": "天气日历",
+  "roles": [
+    "interceptor",
+    "tool_provider"
+  ],
+  "platforms": [
+    "all"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "requires_service": [],
+  "dependencies": {
+    "python": [
+      "aiohttp"
+    ]
+  },
+  "assets": [],
+  "triggers": [
+    "查天气 ",
+    "实时天气 "
+  ],
+  "commands": [
+    "查天气 北京",
+    "实时天气 上海"
+  ],
+  "features": [
+    "真实联网查询实时天气（wttr.in）",
+    "已明确声明 network 权限",
+    "支持工具与命令双入口"
+  ],
+  "usage": "发送「查天气 北京」或让白调用 plugin_weather 工具。启用前请确认允许 network 权限。",
+  "changelog": "v2.0.0 - 升级为新版 Plugin 子类并补齐 network 权限声明",
+  "featured": true
 }
-
-

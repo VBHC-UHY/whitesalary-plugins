@@ -1,0 +1,85 @@
+name: 插件校验与索引更新
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'plugins/**'
+      - 'developers.json'
+      - 'scripts/**'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'plugins/**'
+      - 'developers.json'
+      - 'scripts/**'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  validate:
+    name: 插件结构与静态安全筛查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 运行插件规范与安全筛查
+        run: python scripts/validate_plugins.py
+
+  update-list:
+    name: 重建 plugins.json 与 README
+    needs: validate
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 生成插件索引与 README
+        run: python scripts/generate_plugins_json.py
+
+      - name: 提交更新
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add plugins.json README.md
+          git diff --staged --quiet || git commit -m "chore: auto-update plugins.json and README"
+          git push
+
+  pr-report:
+    name: PR 审核提示（禁止无审查自动合并）
+    needs: validate
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: 写回校验通过说明
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = [
+              '✅ **自动结构与静态风险筛查已通过**',
+              '',
+              '- `plugin.py` 语法、新版 `Plugin` 子类及 AST 风险筛查全部通过',
+              '- `config.json` 与 `developers.json` 安全检查通过',
+              '',
+              '> 出于第三方代码安全考虑，本仓库已关闭自动合并。请维护者核对源码与权限声明后手动点击 **Merge**；合并后将自动重建 `plugins.json` 并同步到桌面端与浏览站。',
+            ].join('\n');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });

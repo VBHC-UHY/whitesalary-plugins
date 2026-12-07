@@ -1,11 +1,38 @@
 {
+  "schema_version": 2,
   "id": "zodiac",
   "name": "zodiac",
   "cn_name": "星座运势",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "WhiteSalary",
-  "description": "查询十二星座今日运势",
+  "description": "查询十二星座今日综合/爱情/事业/财富运势与幸运物",
+  "full_description": "按星座与当天日期确定性生成十二星座今日运势（同一星座同一天结果一致），展示星级评分、幸运颜色、幸运数字与今日提醒。",
   "category": "娱乐游戏",
-  "triggers": ["星座", "白羊座", "金牛座", "双子座", "巨蟹座", "狮子座", "处女座", "天秤座", "天蝎座", "射手座", "摩羯座", "水瓶座", "双鱼座"]
+  "roles": [
+    "interceptor",
+    "tool_provider"
+  ],
+  "platforms": [
+    "all"
+  ],
+  "permissions": [],
+  "requires_service": [],
+  "dependencies": {},
+  "assets": [],
+  "triggers": [
+    "星座运势",
+    "今日星座"
+  ],
+  "commands": [
+    "星座运势 白羊座",
+    "天蝎座运势"
+  ],
+  "features": [
+    "支持十二星座全称或简称",
+    "同日结果确定性一致",
+    "四维度评分与幸运物"
+  ],
+  "usage": "发送「白羊座运势」或「星座运势 水瓶」即可查询。",
+  "changelog": "v2.0.0 - 升级为新版 Plugin 子类并支持自然提问匹配",
+  "featured": true
 }
-

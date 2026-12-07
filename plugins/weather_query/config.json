@@ -1,23 +1,38 @@
 {
+  "schema_version": 2,
   "id": "weather_query",
   "name": "weather_query",
-  "cn_name": "天气查询插件",
-  "version": "1.0.0",
+  "cn_name": "离线趣味天气示例",
+  "version": "2.0.0",
   "author": "WhiteSalary",
-  "author_key": "e05a5acd321bd1c3",
-  "description": "查询天气信息，支持关键词触发",
-  "full_description": "当用户询问天气时，返回模拟的天气信息",
-  "category": "utility",
-  "keywords": [],
-  "triggers": [],
-  "features": [
-    "天气查询",
-    "温度显示",
-    "天气描述"
+  "description": "零权限离线趣味天气演示插件（适合做新版 Plugin 开发参考模板）",
+  "full_description": "无需联网、零权限的轻量级趣味天气播报示例插件，适合新手开发者参考新版 Plugin 的写法。",
+  "category": "天气日历",
+  "roles": [
+    "interceptor",
+    "tool_provider"
   ],
-  "usage": "直接说'天气'、'气温'等关键词即可",
-  "commands": [],
-  "changelog": "1.0.0: 初始版本",
-  "notes": "模拟数据，仅供演示",
+  "platforms": [
+    "all"
+  ],
+  "permissions": [],
+  "requires_service": [],
+  "dependencies": {},
+  "assets": [],
+  "triggers": [
+    "趣味天气",
+    "模拟天气"
+  ],
+  "commands": [
+    "趣味天气",
+    "模拟天气"
+  ],
+  "features": [
+    "零网络依赖，安装启用即可体验",
+    "标准 Plugin v2 开发示例",
+    "支持工具调用"
+  ],
+  "usage": "发送「趣味天气」或「模拟天气」体验离线播报。",
+  "changelog": "v2.0.0 - 修复旧 BasePlugin 导入与 self.log 报错，升级为标准 Plugin 子类",
   "featured": false
 }

@@ -1,11 +1,38 @@
 {
+  "schema_version": 2,
   "id": "countdown",
   "name": "countdown",
   "cn_name": "倒数计时",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "WhiteSalary",
-  "description": "计算距离特定日期还有多少天",
+  "description": "计算距离指定日期还有多少天或已过去多少天",
+  "full_description": "输入 YYYY-MM-DD 或 YYYY/MM/DD 格式的日期，自动计算距离目标日期还剩多少天或已经过去多少天，支持事件名称。",
   "category": "天气日历",
-  "triggers": ["倒数", "还有几天", "距离"]
+  "roles": [
+    "interceptor",
+    "tool_provider"
+  ],
+  "platforms": [
+    "all"
+  ],
+  "permissions": [],
+  "requires_service": [],
+  "dependencies": {},
+  "assets": [],
+  "triggers": [
+    "倒数",
+    "距离"
+  ],
+  "commands": [
+    "距离2026-12-31还有几天",
+    "倒数 2027-01-01 元旦"
+  ],
+  "features": [
+    "支持 - 和 / 日期格式",
+    "自动区分未来与过去日期",
+    "支持工具调用与消息触发"
+  ],
+  "usage": "发送「距离2026-12-31还有几天」或「倒数 2027-01-01 元旦」。",
+  "changelog": "v2.0.0 - 升级为新版 Plugin 子类并新增 plugin_countdown 工具",
+  "featured": false
 }
-

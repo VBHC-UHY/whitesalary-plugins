@@ -1,24 +1,43 @@
 {
-    "id": "dice_roll",
-    "name": "Dice Roll",
-    "cn_name": "骰子",
-    "version": "1.0.0",
-    "author": "WhiteSalary",
-    "description": "支持多种骰子的投掷功能，可用于桌游或决策",
-    "full_description": "骰子插件为白添加了掷骰子功能，支持各种骰子类型（D4、D6、D8、D10、D12、D20等），可用于桌游、决策或纯粹的娱乐。支持多骰子投掷和自定义面数。",
-    "category": "娱乐",
-    "keywords": ["骰子", "掷骰", "dice", "roll", "桌游"],
-    "triggers": ["掷骰子", "投骰子", "roll", "扔骰子"],
-    "features": [
-        "🎲 多种骰子类型支持",
-        "🔢 支持多骰子同时投掷",
-        "⚙️ 自定义骰子面数",
-        "📊 投掷结果统计"
-    ],
-    "usage": "对白说「掷骰子」「投1d20」「扔3个六面骰」等即可触发",
-    "commands": ["掷骰子", "投骰子", "roll", "1d6", "2d20"],
-    "changelog": "v1.0.0 - 初始版本，支持基础骰子投掷",
-    "featured": true
+  "schema_version": 2,
+  "id": "dice_roll",
+  "name": "dice_roll",
+  "cn_name": "多面骰子",
+  "version": "2.0.0",
+  "author": "WhiteSalary",
+  "description": "支持 TRPG 表达式（如 2d20、3d6）和中文表述的趣味掷骰插件",
+  "full_description": "支持标准 NdM 骰子表达式（1d6、2d20、1d100）和中文说法（如「3个六面骰」），带点数汇总、均值、大成功/大失败彩蛋。",
+  "category": "娱乐游戏",
+  "roles": [
+    "interceptor",
+    "tool_provider"
+  ],
+  "platforms": [
+    "all"
+  ],
+  "permissions": [],
+  "requires_service": [],
+  "dependencies": {},
+  "assets": [],
+  "triggers": [
+    "掷骰子",
+    "投骰子",
+    "扔骰子",
+    "roll",
+    "1d20",
+    "2d6"
+  ],
+  "commands": [
+    "掷骰子",
+    "2d20",
+    "roll 3d6"
+  ],
+  "features": [
+    "支持 1~100 颗、2~1000 面骰",
+    "自动汇总总和/平均/最大最小",
+    "大成功/大失败趣味提示"
+  ],
+  "usage": "发送「掷骰子」「2d20」「roll 3d6」或调用 plugin_dice_roll 工具。",
+  "changelog": "v2.0.0 - 升级为新版 Plugin 子类并避免与内置 dice_roller 工具重名",
+  "featured": true
 }
-
-

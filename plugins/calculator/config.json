@@ -1,11 +1,38 @@
 {
+  "schema_version": 2,
   "id": "calculator",
   "name": "calculator",
-  "cn_name": "计算器",
-  "version": "1.0.0",
+  "cn_name": "安全计算器",
+  "version": "2.0.0",
   "author": "WhiteSalary",
-  "description": "数学计算器，支持基础运算和科学计算",
+  "description": "无 eval 的纯本地数学算式计算器，支持四则运算、括号、取模与幂运算",
+  "full_description": "采用纯 Python 递归下降解析器安全计算数学表达式，彻底摆脱 eval 风险。支持加减乘除、括号嵌套、取模与乘方运算，可由对话触发或作为工具调用。",
   "category": "实用工具",
-  "triggers": ["计算", "算一下"]
+  "roles": [
+    "interceptor",
+    "tool_provider"
+  ],
+  "platforms": [
+    "all"
+  ],
+  "permissions": [],
+  "requires_service": [],
+  "dependencies": {},
+  "assets": [],
+  "triggers": [
+    "计算 ",
+    "算一下 "
+  ],
+  "commands": [
+    "计算 (1+2)*3",
+    "算一下 2^10"
+  ],
+  "features": [
+    "纯本地无 eval 安全解析",
+    "支持括号、乘方与取模",
+    "指数防溢出保护"
+  ],
+  "usage": "发送「计算 (1+2)*3」或「算一下 2^10」，也可让白直接调用 plugin_calc 工具。",
+  "changelog": "v2.0.0 - 升级为新版 Plugin 子类并用安全解析器替换 eval()",
+  "featured": true
 }
-

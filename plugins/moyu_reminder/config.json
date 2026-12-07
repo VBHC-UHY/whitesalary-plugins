@@ -1,11 +1,39 @@
 {
+  "schema_version": 2,
   "id": "moyu_reminder",
   "name": "moyu_reminder",
-  "cn_name": "摸鱼提醒",
-  "version": "1.0.0",
+  "cn_name": "摸鱼日历",
+  "version": "2.0.0",
   "author": "WhiteSalary",
-  "description": "摸鱼人专属！提醒你今天是周几，距离周末还有多久",
+  "description": "打工人专属摸鱼日历：汇报今天周几、本周进度条及距周末天数",
+  "full_description": "根据当前星期自动生成趣味摸鱼日历，展示本周进度条、距离周末或周一的天数，周五与周一还有专属彩蛋提示。",
   "category": "实用工具",
-  "triggers": ["摸鱼", "周末", "下班"]
+  "roles": [
+    "interceptor",
+    "tool_provider"
+  ],
+  "platforms": [
+    "all"
+  ],
+  "permissions": [],
+  "requires_service": [],
+  "dependencies": {},
+  "assets": [],
+  "triggers": [
+    "摸鱼日历",
+    "摸鱼提醒",
+    "离周末还有几天"
+  ],
+  "commands": [
+    "摸鱼日历",
+    "离周末还有几天"
+  ],
+  "features": [
+    "可视化本周进度条",
+    "自动计算距周末/周一倒计时",
+    "周一/周五专属彩蛋"
+  ],
+  "usage": "发送「摸鱼日历」或「离周末还有几天」即可查看。",
+  "changelog": "v2.0.0 - 升级为新版 Plugin 子类并新增 plugin_moyu_calendar 工具",
+  "featured": true
 }
-

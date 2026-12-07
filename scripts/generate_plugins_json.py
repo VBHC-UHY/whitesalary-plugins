@@ -37,6 +37,25 @@ ROLE_LABELS = {
     "tool_provider": "提供工具",
     "observer": "只观察学习",
 }
+CATEGORY_ALIASES = {
+    "工具": "实用工具",
+    "娱乐": "娱乐游戏",
+    "社交": "社交互动",
+    "天气": "天气日历",
+    "翻译": "翻译语言",
+    "信息": "新闻资讯",
+    "AI": "AI增强",
+    "音乐": "音乐音频",
+    "图片": "图片处理",
+    "提醒": "提醒待办",
+}
+
+
+def normalize_category(value: Any) -> str:
+    raw = str(value or "").strip()
+    if not raw:
+        return "实用工具"
+    return CATEGORY_ALIASES.get(raw, raw)
 
 
 def as_list(value: Any) -> list[Any]:
@@ -135,7 +154,7 @@ def build_plugin_info(plugin_dir: Path, config: dict, old_entry: dict | None = N
         "author": config.get("author", "anonymous"),
         "description": config.get("description", ""),
         "full_description": config.get("full_description", config.get("description", "")),
-        "category": config.get("category", "工具"),
+        "category": normalize_category(config.get("category", "实用工具")),
         "keywords": as_list(config.get("keywords", [])),
         "triggers": as_list(config.get("triggers", [])),
         "features": as_list(config.get("features", [])),
@@ -322,7 +341,7 @@ plugins/<插件ID>/
 ## ⚠️ 安全边界
 
 - 资源路径只能写插件目录内部的相对路径，不能使用绝对路径或 `..`。
-- 权限、依赖服务、Python 依赖只做声明和安装前提示，不会绕过运行时权限与沙箱。
+- 权限、依赖服务、Python 依赖会用于加载前静态筛查与安装前提示；插件检查不是沙箱，启用第三方插件会在本机执行对应 Python 代码，请先审阅源码再启用。
 - 插件代码应避免私自读取隐私数据、控制账号或执行高风险操作。
 
 ## 📜 许可证

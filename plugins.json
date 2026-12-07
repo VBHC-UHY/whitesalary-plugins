@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
   "schema_version": 2,
-  "last_updated": "2026-07-04",
+  "last_updated": "2026-12-07",
   "total_count": 13,
   "plugins": [
     {
@@ -9,29 +9,30 @@
       "id": "countdown",
       "name": "countdown",
       "cn_name": "倒数计时",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": "WhiteSalary",
-      "description": "计算距离特定日期还有多少天",
-      "full_description": "计算距离特定日期还有多少天",
+      "description": "计算距离指定日期还有多少天或已过去多少天",
+      "full_description": "输入 YYYY-MM-DD 或 YYYY/MM/DD 格式的日期，自动计算距离目标日期还剩多少天或已经过去多少天，支持事件名称。",
       "category": "天气日历",
       "keywords": [],
       "triggers": [
         "倒数",
-        "还有几天",
         "距离"
       ],
-      "features": [],
-      "usage": "",
+      "features": [
+        "支持 - 和 / 日期格式",
+        "自动区分未来与过去日期",
+        "支持工具调用与消息触发"
+      ],
+      "usage": "发送「距离2026-12-31还有几天」或「倒数 2027-01-01 元旦」。",
       "commands": [
-        "倒数",
-        "还有几天",
-        "距离"
+        "距离2026-12-31还有几天",
+        "倒数 2027-01-01 元旦"
       ],
-      "changelog": "",
+      "changelog": "v2.0.0 - 升级为新版 Plugin 子类并新增 plugin_countdown 工具",
       "notes": "",
       "roles": [
         "interceptor",
-        "rewriter",
         "tool_provider"
       ],
       "platforms": [
@@ -50,30 +51,33 @@
       "schema_version": 2,
       "id": "quote_gen",
       "name": "quote_gen",
-      "cn_name": "名言生成",
-      "version": "1.0.0",
+      "cn_name": "名言与毒鸡汤",
+      "version": "2.0.0",
       "author": "WhiteSalary",
-      "description": "随机生成励志名言、毒鸡汤或名人名言",
-      "full_description": "随机生成励志名言、毒鸡汤或名人名言",
+      "description": "随机生成励志名言、反转毒鸡汤或经典名人语录",
+      "full_description": "收录励志名言、反套路毒鸡汤与经典名人名言三大类语录，可按分类指定或随机来一句。",
       "category": "娱乐游戏",
       "keywords": [],
       "triggers": [
-        "名言",
-        "鸡汤",
-        "励志"
+        "来句名言",
+        "毒鸡汤",
+        "励志名言"
       ],
-      "features": [],
-      "usage": "",
+      "features": [
+        "励志 / 毒鸡汤 / 名人名言三分类",
+        "支持对话触发和工具调用",
+        "纯本地即开即用"
+      ],
+      "usage": "发送「来句名言」或「毒鸡汤」即可随机抽取一句。",
       "commands": [
-        "名言",
-        "鸡汤",
-        "励志"
+        "来句名言",
+        "来碗毒鸡汤",
+        "励志名言"
       ],
-      "changelog": "",
+      "changelog": "v2.0.0 - 升级为新版 Plugin 子类并新增 plugin_quote_gen 工具",
       "notes": "",
       "roles": [
         "interceptor",
-        "rewriter",
         "tool_provider"
       ],
       "platforms": [
@@ -90,81 +94,38 @@
     },
     {
       "schema_version": 2,
-      "id": "weather",
-      "name": "Weather",
-      "cn_name": "天气查询",
-      "version": "1.0.0",
+      "id": "dice_roll",
+      "name": "dice_roll",
+      "cn_name": "多面骰子",
+      "version": "2.0.0",
       "author": "WhiteSalary",
-      "description": "查询全国各地实时天气信息，支持未来天气预报",
-      "full_description": "天气查询插件让白能够查询全国各地的实时天气信息。支持查询当前天气、未来天气预报，提供温度、湿度、风力、空气质量等详细信息，让用户随时掌握天气动态。",
-      "category": "信息",
-      "keywords": [
-        "天气",
-        "气温",
-        "weather",
-        "温度",
-        "预报"
-      ],
-      "triggers": [
-        "天气",
-        "气温",
-        "温度怎么样"
-      ],
-      "features": [
-        "🌡️ 实时天气查询",
-        "📊 未来7天天气预报",
-        "💨 风力、湿度、空气质量",
-        "🌍 支持全国城市"
-      ],
-      "usage": "对白说「北京天气」「查一下上海今天天气」等即可触发",
-      "commands": [
-        "天气",
-        "XX天气",
-        "查天气"
-      ],
-      "changelog": "v1.0.0 - 初始版本，支持基础天气查询",
-      "notes": "天气数据来自第三方API，可能存在少许延迟",
-      "roles": [
-        "interceptor",
-        "rewriter",
-        "tool_provider"
-      ],
-      "platforms": [
-        "all"
-      ],
-      "permissions": [],
-      "requires_service": [],
-      "dependencies": {},
-      "assets": [],
-      "downloads": 1,
-      "rating": 5.0,
-      "featured": true,
-      "download_url": "https://raw.githubusercontent.com/VBHC-UHY/whitesalary-plugins/main/plugins/weather"
-    },
-    {
-      "schema_version": 2,
-      "id": "weather_query",
-      "name": "weather_query",
-      "cn_name": "天气查询插件",
-      "version": "1.0.0",
-      "author": "WhiteSalary",
-      "description": "查询天气信息，支持关键词触发",
-      "full_description": "当用户询问天气时，返回模拟的天气信息",
-      "category": "utility",
+      "description": "支持 TRPG 表达式（如 2d20、3d6）和中文表述的趣味掷骰插件",
+      "full_description": "支持标准 NdM 骰子表达式（1d6、2d20、1d100）和中文说法（如「3个六面骰」），带点数汇总、均值、大成功/大失败彩蛋。",
+      "category": "娱乐游戏",
       "keywords": [],
-      "triggers": [],
-      "features": [
-        "天气查询",
-        "温度显示",
-        "天气描述"
+      "triggers": [
+        "掷骰子",
+        "投骰子",
+        "扔骰子",
+        "roll",
+        "1d20",
+        "2d6"
       ],
-      "usage": "直接说'天气'、'气温'等关键词即可",
-      "commands": [],
-      "changelog": "1.0.0: 初始版本",
-      "notes": "模拟数据，仅供演示",
+      "features": [
+        "支持 1~100 颗、2~1000 面骰",
+        "自动汇总总和/平均/最大最小",
+        "大成功/大失败趣味提示"
+      ],
+      "usage": "发送「掷骰子」「2d20」「roll 3d6」或调用 plugin_dice_roll 工具。",
+      "commands": [
+        "掷骰子",
+        "2d20",
+        "roll 3d6"
+      ],
+      "changelog": "v2.0.0 - 升级为新版 Plugin 子类并避免与内置 dice_roller 工具重名",
+      "notes": "",
       "roles": [
         "interceptor",
-        "rewriter",
         "tool_provider"
       ],
       "platforms": [
@@ -176,37 +137,132 @@
       "assets": [],
       "downloads": 0,
       "rating": 5.0,
-      "featured": false,
-      "download_url": "https://raw.githubusercontent.com/VBHC-UHY/whitesalary-plugins/main/plugins/weather_query"
+      "featured": true,
+      "download_url": "https://raw.githubusercontent.com/VBHC-UHY/whitesalary-plugins/main/plugins/dice_roll"
+    },
+    {
+      "schema_version": 2,
+      "id": "calculator",
+      "name": "calculator",
+      "cn_name": "安全计算器",
+      "version": "2.0.0",
+      "author": "WhiteSalary",
+      "description": "无 eval 的纯本地数学算式计算器，支持四则运算、括号、取模与幂运算",
+      "full_description": "采用纯 Python 递归下降解析器安全计算数学表达式，彻底摆脱 eval 风险。支持加减乘除、括号嵌套、取模与乘方运算，可由对话触发或作为工具调用。",
+      "category": "实用工具",
+      "keywords": [],
+      "triggers": [
+        "计算 ",
+        "算一下 "
+      ],
+      "features": [
+        "纯本地无 eval 安全解析",
+        "支持括号、乘方与取模",
+        "指数防溢出保护"
+      ],
+      "usage": "发送「计算 (1+2)*3」或「算一下 2^10」，也可让白直接调用 plugin_calc 工具。",
+      "commands": [
+        "计算 (1+2)*3",
+        "算一下 2^10"
+      ],
+      "changelog": "v2.0.0 - 升级为新版 Plugin 子类并用安全解析器替换 eval()",
+      "notes": "",
+      "roles": [
+        "interceptor",
+        "tool_provider"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "permissions": [],
+      "requires_service": [],
+      "dependencies": {},
+      "assets": [],
+      "downloads": 0,
+      "rating": 5.0,
+      "featured": true,
+      "download_url": "https://raw.githubusercontent.com/VBHC-UHY/whitesalary-plugins/main/plugins/calculator"
+    },
+    {
+      "schema_version": 2,
+      "id": "weather",
+      "name": "weather",
+      "cn_name": "实时天气查询",
+      "version": "2.0.0",
+      "author": "WhiteSalary",
+      "description": "通过免费 wttr.in 接口查询全国各地实时天气、体感温度、湿度与风速",
+      "full_description": "联网调用免费的 wttr.in 天气接口获取指定城市的实时天气、温度、体感温度、湿度与风速；已按规范声明 network 权限，支持消息触发和工具调用。",
+      "category": "天气日历",
+      "keywords": [],
+      "triggers": [
+        "查天气 ",
+        "实时天气 "
+      ],
+      "features": [
+        "真实联网查询实时天气（wttr.in）",
+        "已明确声明 network 权限",
+        "支持工具与命令双入口"
+      ],
+      "usage": "发送「查天气 北京」或让白调用 plugin_weather 工具。启用前请确认允许 network 权限。",
+      "commands": [
+        "查天气 北京",
+        "实时天气 上海"
+      ],
+      "changelog": "v2.0.0 - 升级为新版 Plugin 子类并补齐 network 权限声明",
+      "notes": "",
+      "roles": [
+        "interceptor",
+        "tool_provider"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "requires_service": [],
+      "dependencies": {
+        "python": [
+          "aiohttp"
+        ]
+      },
+      "assets": [],
+      "downloads": 1,
+      "rating": 5.0,
+      "featured": true,
+      "download_url": "https://raw.githubusercontent.com/VBHC-UHY/whitesalary-plugins/main/plugins/weather"
     },
     {
       "schema_version": 2,
       "id": "rainbow_fart",
       "name": "rainbow_fart",
       "cn_name": "彩虹屁生成",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": "WhiteSalary",
-      "description": "生成各种花式夸人彩虹屁",
-      "full_description": "生成各种花式夸人彩虹屁",
+      "description": "花式夸人彩虹屁生成器，支持指定夸奖对象",
+      "full_description": "收录多条温暖有趣的夸人彩虹屁语句，可夸自己也可指定朋友名字，瞬间拉满情绪价值。",
       "category": "社交互动",
       "keywords": [],
       "triggers": [
-        "夸我",
         "彩虹屁",
-        "夸夸"
+        "夸夸我",
+        "夸一下"
       ],
-      "features": [],
-      "usage": "",
+      "features": [
+        "支持指定夸奖对象",
+        "15 条花式夸人语录",
+        "纯本地零权限要求"
+      ],
+      "usage": "发送「彩虹屁」「夸夸我」或「夸一下 小明」。",
       "commands": [
-        "夸我",
         "彩虹屁",
-        "夸夸"
+        "夸夸我",
+        "夸一下 小明"
       ],
-      "changelog": "",
+      "changelog": "v2.0.0 - 升级为新版 Plugin 子类并兼容本地安全筛查",
       "notes": "",
       "roles": [
         "interceptor",
-        "rewriter",
         "tool_provider"
       ],
       "platforms": [
@@ -223,72 +279,34 @@
     },
     {
       "schema_version": 2,
-      "id": "translator",
-      "name": "translator",
-      "cn_name": "快速翻译",
-      "version": "1.0.0",
-      "author": "WhiteSalary",
-      "description": "中英文快速互译",
-      "full_description": "中英文快速互译",
-      "category": "翻译语言",
-      "keywords": [],
-      "triggers": [
-        "翻译",
-        "translate"
-      ],
-      "features": [],
-      "usage": "",
-      "commands": [
-        "翻译",
-        "translate"
-      ],
-      "changelog": "",
-      "notes": "",
-      "roles": [
-        "interceptor",
-        "rewriter",
-        "tool_provider"
-      ],
-      "platforms": [
-        "all"
-      ],
-      "permissions": [],
-      "requires_service": [],
-      "dependencies": {},
-      "assets": [],
-      "downloads": 0,
-      "rating": 5.0,
-      "featured": false,
-      "download_url": "https://raw.githubusercontent.com/VBHC-UHY/whitesalary-plugins/main/plugins/translator"
-    },
-    {
-      "schema_version": 2,
       "id": "moyu_reminder",
       "name": "moyu_reminder",
-      "cn_name": "摸鱼提醒",
-      "version": "1.0.0",
+      "cn_name": "摸鱼日历",
+      "version": "2.0.0",
       "author": "WhiteSalary",
-      "description": "摸鱼人专属！提醒你今天是周几，距离周末还有多久",
-      "full_description": "摸鱼人专属！提醒你今天是周几，距离周末还有多久",
+      "description": "打工人专属摸鱼日历：汇报今天周几、本周进度条及距周末天数",
+      "full_description": "根据当前星期自动生成趣味摸鱼日历，展示本周进度条、距离周末或周一的天数，周五与周一还有专属彩蛋提示。",
       "category": "实用工具",
       "keywords": [],
       "triggers": [
-        "摸鱼",
-        "周末",
-        "下班"
+        "摸鱼日历",
+        "摸鱼提醒",
+        "离周末还有几天"
       ],
-      "features": [],
-      "usage": "",
+      "features": [
+        "可视化本周进度条",
+        "自动计算距周末/周一倒计时",
+        "周一/周五专属彩蛋"
+      ],
+      "usage": "发送「摸鱼日历」或「离周末还有几天」即可查看。",
       "commands": [
-        "摸鱼",
-        "周末",
-        "下班"
+        "摸鱼日历",
+        "离周末还有几天"
       ],
-      "changelog": "",
+      "changelog": "v2.0.0 - 升级为新版 Plugin 子类并新增 plugin_moyu_calendar 工具",
       "notes": "",
       "roles": [
         "interceptor",
-        "rewriter",
         "tool_provider"
       ],
       "platforms": [
@@ -300,7 +318,7 @@
       "assets": [],
       "downloads": 0,
       "rating": 5.0,
-      "featured": false,
+      "featured": true,
       "download_url": "https://raw.githubusercontent.com/VBHC-UHY/whitesalary-plugins/main/plugins/moyu_reminder"
     },
     {
@@ -308,49 +326,30 @@
       "id": "zodiac",
       "name": "zodiac",
       "cn_name": "星座运势",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": "WhiteSalary",
-      "description": "查询十二星座今日运势",
-      "full_description": "查询十二星座今日运势",
+      "description": "查询十二星座今日综合/爱情/事业/财富运势与幸运物",
+      "full_description": "按星座与当天日期确定性生成十二星座今日运势（同一星座同一天结果一致），展示星级评分、幸运颜色、幸运数字与今日提醒。",
       "category": "娱乐游戏",
       "keywords": [],
       "triggers": [
-        "星座",
-        "白羊座",
-        "金牛座",
-        "双子座",
-        "巨蟹座",
-        "狮子座",
-        "处女座",
-        "天秤座",
-        "天蝎座",
-        "射手座",
-        "摩羯座",
-        "水瓶座",
-        "双鱼座"
+        "星座运势",
+        "今日星座"
       ],
-      "features": [],
-      "usage": "",
+      "features": [
+        "支持十二星座全称或简称",
+        "同日结果确定性一致",
+        "四维度评分与幸运物"
+      ],
+      "usage": "发送「白羊座运势」或「星座运势 水瓶」即可查询。",
       "commands": [
-        "星座",
-        "白羊座",
-        "金牛座",
-        "双子座",
-        "巨蟹座",
-        "狮子座",
-        "处女座",
-        "天秤座",
-        "天蝎座",
-        "射手座",
-        "摩羯座",
-        "水瓶座",
-        "双鱼座"
+        "星座运势 白羊座",
+        "天蝎座运势"
       ],
-      "changelog": "",
+      "changelog": "v2.0.0 - 升级为新版 Plugin 子类并支持自然提问匹配",
       "notes": "",
       "roles": [
         "interceptor",
-        "rewriter",
         "tool_provider"
       ],
       "platforms": [
@@ -362,49 +361,40 @@
       "assets": [],
       "downloads": 0,
       "rating": 5.0,
-      "featured": false,
+      "featured": true,
       "download_url": "https://raw.githubusercontent.com/VBHC-UHY/whitesalary-plugins/main/plugins/zodiac"
     },
     {
       "schema_version": 2,
       "id": "daily_fortune",
-      "name": "Daily Fortune",
+      "name": "daily_fortune",
       "cn_name": "每日运势",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": "WhiteSalary",
-      "description": "每天为用户生成专属运势预测，包括整体运势、爱情、财运等",
-      "full_description": "每日运势插件为白提供了生成个性化每日运势的能力。每天为用户生成独特的运势预测，包括整体运势、爱情运势、财运、事业运势等多个维度，让白成为用户的专属运势顾问。",
-      "category": "娱乐",
-      "keywords": [
-        "运势",
-        "算命",
-        "占卜",
-        "fortune"
-      ],
+      "description": "每天按用户与日期生成专属运势预测（同一天结果固定），含爱情/财运/事业/健康",
+      "full_description": "基于用户标识与当日日期的确定性随机算法，每天为你生成独一无二的每日运势报告，包括综合运势等级、四项细分星级、幸运数字、幸运颜色与幸运方位。",
+      "category": "娱乐游戏",
+      "keywords": [],
       "triggers": [
         "今日运势",
-        "运势",
-        "算卦",
+        "每日运势",
+        "算一卦",
         "今天运气"
       ],
       "features": [
-        "🔮 多维度运势预测（整体、爱情、财运、事业）",
-        "🎨 精美的运势卡片展示",
-        "📅 每日自动更新",
-        "🎲 随机幸运数字和颜色"
+        "按用户+日期固定结果（不污染全局随机状态）",
+        "综合运势 + 四维星级",
+        "幸运数字/颜色/方位"
       ],
-      "usage": "对白说「今日运势」「看看我的运气」「帮我算一卦」等即可触发",
+      "usage": "发送「今日运势」或「每日运势」查看今天的专属运势。",
       "commands": [
         "今日运势",
-        "运势",
-        "算卦",
-        "今天运气怎么样"
+        "看看今天运气"
       ],
-      "changelog": "v1.0.0 - 初始版本，支持基础运势预测",
-      "notes": "运势仅供娱乐参考，请勿过度依赖",
+      "changelog": "v2.0.0 - 升级为新版 Plugin 子类并使用独立 Random 实例",
+      "notes": "",
       "roles": [
         "interceptor",
-        "rewriter",
         "tool_provider"
       ],
       "platforms": [
@@ -421,30 +411,33 @@
     },
     {
       "schema_version": 2,
-      "id": "calculator",
-      "name": "calculator",
-      "cn_name": "计算器",
-      "version": "1.0.0",
+      "id": "translator",
+      "name": "translator",
+      "cn_name": "离线快速词典",
+      "version": "2.0.0",
       "author": "WhiteSalary",
-      "description": "数学计算器，支持基础运算和科学计算",
-      "full_description": "数学计算器，支持基础运算和科学计算",
-      "category": "实用工具",
+      "description": "内置常用词汇的中英离线快速互译小词典",
+      "full_description": "纯本地离线中英互译词典，无需联网即可快速查询常用单词及短语，适合做基础词典插件示例。",
+      "category": "翻译语言",
       "keywords": [],
       "triggers": [
-        "计算",
-        "算一下"
+        "词典 ",
+        "快译 "
       ],
-      "features": [],
-      "usage": "",
+      "features": [
+        "离线零网络延迟",
+        "自动识别中译英 / 英译中",
+        "附工具调用能力"
+      ],
+      "usage": "发送「词典 hello」或「词典 太阳」，也可调用 plugin_translator 工具。",
       "commands": [
-        "计算",
-        "算一下"
+        "词典 hello",
+        "词典 你好"
       ],
-      "changelog": "",
+      "changelog": "v2.0.0 - 升级为新版 Plugin 子类并扩充常用离线词汇",
       "notes": "",
       "roles": [
         "interceptor",
-        "rewriter",
         "tool_provider"
       ],
       "platforms": [
@@ -457,36 +450,80 @@
       "downloads": 0,
       "rating": 5.0,
       "featured": false,
-      "download_url": "https://raw.githubusercontent.com/VBHC-UHY/whitesalary-plugins/main/plugins/calculator"
+      "download_url": "https://raw.githubusercontent.com/VBHC-UHY/whitesalary-plugins/main/plugins/translator"
+    },
+    {
+      "schema_version": 2,
+      "id": "weather_query",
+      "name": "weather_query",
+      "cn_name": "离线趣味天气示例",
+      "version": "2.0.0",
+      "author": "WhiteSalary",
+      "description": "零权限离线趣味天气演示插件（适合做新版 Plugin 开发参考模板）",
+      "full_description": "无需联网、零权限的轻量级趣味天气播报示例插件，适合新手开发者参考新版 Plugin 的写法。",
+      "category": "天气日历",
+      "keywords": [],
+      "triggers": [
+        "趣味天气",
+        "模拟天气"
+      ],
+      "features": [
+        "零网络依赖，安装启用即可体验",
+        "标准 Plugin v2 开发示例",
+        "支持工具调用"
+      ],
+      "usage": "发送「趣味天气」或「模拟天气」体验离线播报。",
+      "commands": [
+        "趣味天气",
+        "模拟天气"
+      ],
+      "changelog": "v2.0.0 - 修复旧 BasePlugin 导入与 self.log 报错，升级为标准 Plugin 子类",
+      "notes": "",
+      "roles": [
+        "interceptor",
+        "tool_provider"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "permissions": [],
+      "requires_service": [],
+      "dependencies": {},
+      "assets": [],
+      "downloads": 0,
+      "rating": 5.0,
+      "featured": false,
+      "download_url": "https://raw.githubusercontent.com/VBHC-UHY/whitesalary-plugins/main/plugins/weather_query"
     },
     {
       "schema_version": 2,
       "id": "random_choice",
       "name": "random_choice",
       "cn_name": "随机选择",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": "WhiteSalary",
-      "description": "帮你做选择！支持多选项随机抽取",
-      "full_description": "帮你做选择！支持多选项随机抽取",
+      "description": "选择困难症救星：从多个选项里随机帮你拍板做决定",
+      "full_description": "给出两个及以上选项（空格或逗号分隔），立刻随机帮你抽出一个决定，再也不用纠结中午吃什么。",
       "category": "实用工具",
       "keywords": [],
       "triggers": [
-        "帮我选",
-        "随机选择",
-        "选一个"
+        "帮我选 ",
+        "随机选 "
       ],
-      "features": [],
-      "usage": "",
+      "features": [
+        "支持空格/逗号/顿号分隔选项",
+        "趣味回应文案",
+        "支持工具调用"
+      ],
+      "usage": "发送「帮我选 火锅 烤肉 寿司」让白帮你拍板。",
       "commands": [
-        "帮我选",
-        "随机选择",
-        "选一个"
+        "帮我选 火锅 烤肉 寿司",
+        "随机选 看电影 打游戏"
       ],
-      "changelog": "",
+      "changelog": "v2.0.0 - 升级为新版 Plugin 子类并新增 plugin_random_choice 工具",
       "notes": "",
       "roles": [
         "interceptor",
-        "rewriter",
         "tool_provider"
       ],
       "platforms": [
@@ -506,29 +543,30 @@
       "id": "kaomoji",
       "name": "kaomoji",
       "cn_name": "颜文字生成",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": "WhiteSalary",
-      "description": "生成各种可爱的颜文字表情",
-      "full_description": "生成各种可爱的颜文字表情",
+      "description": "按心情随机生成可爱、开心、难过、生气、惊讶、爱心、无语等颜文字",
+      "full_description": "内置 7 大类心情颜文字库，支持按心情指定或随机生成，适合聊天卖萌与表情点缀。",
       "category": "社交互动",
       "keywords": [],
       "triggers": [
-        "颜文字",
-        "表情",
-        "kaomoji"
+        "颜文字"
       ],
-      "features": [],
-      "usage": "",
+      "features": [
+        "7 种心情分类",
+        "支持随机抽取或指定心情",
+        "纯本地零依赖"
+      ],
+      "usage": "发送「颜文字」或「颜文字 开心」即可获取对应表情。",
       "commands": [
         "颜文字",
-        "表情",
-        "kaomoji"
+        "颜文字 开心",
+        "来个可爱的颜文字"
       ],
-      "changelog": "",
+      "changelog": "v2.0.0 - 升级为新版 Plugin 子类并新增 plugin_kaomoji 工具",
       "notes": "",
       "roles": [
         "interceptor",
-        "rewriter",
         "tool_provider"
       ],
       "platforms": [
@@ -542,62 +580,6 @@
       "rating": 5.0,
       "featured": false,
       "download_url": "https://raw.githubusercontent.com/VBHC-UHY/whitesalary-plugins/main/plugins/kaomoji"
-    },
-    {
-      "schema_version": 2,
-      "id": "dice_roll",
-      "name": "Dice Roll",
-      "cn_name": "骰子",
-      "version": "1.0.0",
-      "author": "WhiteSalary",
-      "description": "支持多种骰子的投掷功能，可用于桌游或决策",
-      "full_description": "骰子插件为白添加了掷骰子功能，支持各种骰子类型（D4、D6、D8、D10、D12、D20等），可用于桌游、决策或纯粹的娱乐。支持多骰子投掷和自定义面数。",
-      "category": "娱乐",
-      "keywords": [
-        "骰子",
-        "掷骰",
-        "dice",
-        "roll",
-        "桌游"
-      ],
-      "triggers": [
-        "掷骰子",
-        "投骰子",
-        "roll",
-        "扔骰子"
-      ],
-      "features": [
-        "🎲 多种骰子类型支持",
-        "🔢 支持多骰子同时投掷",
-        "⚙️ 自定义骰子面数",
-        "📊 投掷结果统计"
-      ],
-      "usage": "对白说「掷骰子」「投1d20」「扔3个六面骰」等即可触发",
-      "commands": [
-        "掷骰子",
-        "投骰子",
-        "roll",
-        "1d6",
-        "2d20"
-      ],
-      "changelog": "v1.0.0 - 初始版本，支持基础骰子投掷",
-      "notes": "",
-      "roles": [
-        "interceptor",
-        "rewriter",
-        "tool_provider"
-      ],
-      "platforms": [
-        "all"
-      ],
-      "permissions": [],
-      "requires_service": [],
-      "dependencies": {},
-      "assets": [],
-      "downloads": 0,
-      "rating": 5.0,
-      "featured": true,
-      "download_url": "https://raw.githubusercontent.com/VBHC-UHY/whitesalary-plugins/main/plugins/dice_roll"
     }
   ]
 }
